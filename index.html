@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dawson Landscaping — Transform Your Outdoor Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0e1a10;
+    --cream:#f6f3ea;
+    --gold:#c9922a;
+    --gold-dark:#a97a1f;
+    --leaf:#3c6b41;
+    --leaf-dark:#2c4f30;
+    --overlay-top: rgba(10,14,10,.35);
+    --overlay-bottom: rgba(6,10,6,.78);
+    --radius: 10px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Inter', system-ui, sans-serif;
+    color:var(--cream);
+    background:var(--ink);
+  }
+
+  img,svg{display:block;}
+
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+
+  .hero__bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background:
+      radial-gradient(120% 90% at 15% 100%, rgba(60,107,65,.55), transparent 55%),
+      linear-gradient(180deg, rgba(20,16,12,.15) 0%, rgba(10,10,10,.35) 45%, rgba(6,8,6,.88) 100%),
+      linear-gradient(115deg, #d98f4e 0%, #c96b4a 18%, #8a5566 34%, #4a4a63 50%, #2c3547 65%, #182421 85%, #0e1a10 100%);
+    background-size:cover;
+  }
+
+  /* soft sun glow + silhouette shapes to evoke the photo without an actual image */
+  .hero__glow{
+    position:absolute;
+    top:8%;
+    left:38%;
+    width:34vw;
+    height:34vw;
+    max-width:520px;
+    max-height:520px;
+    background:radial-gradient(circle, rgba(255,200,120,.55) 0%, rgba(255,150,90,.18) 45%, transparent 70%);
+    filter:blur(6px);
+    z-index:0;
+    pointer-events:none;
+  }
+
+  .hero__palms{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    opacity:.9;
+    pointer-events:none;
+  }
+
+  .hero__vignette{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:radial-gradient(120% 100% at 50% 30%, transparent 40%, rgba(0,0,0,.35) 100%);
+    pointer-events:none;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:relative;
+    z-index:10;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px clamp(20px, 4vw, 56px);
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    text-decoration:none;
+  }
+
+  .brand img{
+    height:56px;
+    width:auto;
+    filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));
+  }
+
+  .nav__links{
+    display:flex;
+    align-items:center;
+    gap:36px;
+    list-style:none;
+  }
+
+  .nav__links a{
+    color:var(--cream);
+    text-decoration:none;
+    font-size:15px;
+    font-weight:500;
+    opacity:.92;
+    transition:opacity .2s ease;
+  }
+  .nav__links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px;}
+
+  .nav__cta{
+    background:var(--leaf);
+    color:#fff;
+    border:none;
+    padding:12px 22px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:14.5px;
+    cursor:pointer;
+    transition:background .2s ease, transform .2s ease;
+    white-space:nowrap;
+  }
+  .nav__cta:hover{background:var(--leaf-dark);transform:translateY(-1px);}
+
+  .nav__toggle{
+    display:none;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:6px;
+  }
+  .nav__toggle svg{width:26px;height:26px;color:var(--cream);}
+
+  .nav__mobile-panel{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:rgba(10,14,10,.97);
+    padding:20px clamp(20px,4vw,56px) 26px;
+    flex-direction:column;
+    gap:18px;
+    z-index:20;
+    border-top:1px solid rgba(255,255,255,.1);
+  }
+  .nav__mobile-panel.open{display:flex;}
+  .nav__mobile-panel a{
+    color:var(--cream);
+    text-decoration:none;
+    font-size:16px;
+    font-weight:500;
+  }
+
+  /* ---------- HERO CONTENT ---------- */
+  .hero__content{
+    position:relative;
+    z-index:5;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    padding:20px clamp(20px, 6vw, 90px) 70px;
+    max-width:1100px;
+  }
+
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    background:rgba(201,146,42,.22);
+    border:1px solid rgba(201,146,42,.55);
+    color:#e8c07a;
+    padding:9px 18px;
+    border-radius:999px;
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:.02em;
+    margin-bottom:26px;
+    backdrop-filter:blur(4px);
+  }
+  .badge__dot{
+    width:7px;height:7px;border-radius:50%;
+    background:#e8c07a;
+    box-shadow:0 0 0 4px rgba(232,192,122,.18);
+  }
+
+  h1{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    line-height:1.08;
+    letter-spacing:-.01em;
+    color:#fff;
+    text-shadow:0 4px 24px rgba(0,0,0,.35);
+    max-width:16ch;
+    margin-bottom:26px;
+  }
+
+  .hero__sub{
+    font-size:clamp(1rem, 1.6vw, 1.2rem);
+    line-height:1.65;
+    color:rgba(246,243,234,.92);
+    max-width:640px;
+    font-weight:400;
+    margin-bottom:38px;
+  }
+
+  .hero__cta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-bottom:56px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:16px 26px;
+    border-radius:9px;
+    font-weight:700;
+    font-size:15.5px;
+    text-decoration:none;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .2s ease, filter .2s ease, background .2s ease;
+  }
+  .btn svg{width:19px;height:19px;flex-shrink:0;}
+
+  .btn--primary{
+    background:var(--gold);
+    color:#1b1204;
+  }
+  .btn--primary:hover{filter:brightness(1.08);transform:translateY(-2px);}
+
+  .btn--ghost{
+    background:rgba(255,255,255,.08);
+    color:#fff;
+    border-color:rgba(255,255,255,.35);
+    backdrop-filter:blur(6px);
+  }
+  .btn--ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-2px);}
+
+  .trust-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:36px;
+  }
+
+  .trust-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14.5px;
+    font-weight:600;
+    color:rgba(246,243,234,.95);
+  }
+  .trust-item svg{width:19px;height:19px;color:var(--gold);flex-shrink:0;}
+
+  /* decorative path perspective lines, echoing the stone path in the source photo */
+  .hero__path{
+    position:absolute;
+    right:-4%;
+    bottom:-6%;
+    width:60%;
+    height:70%;
+    z-index:1;
+    opacity:.5;
+    pointer-events:none;
+  }
+
+  @media (max-width: 860px){
+    .nav__links, .nav__cta.desktop-only{display:none;}
+    .nav__toggle{display:inline-flex;}
+    .hero__content{padding-bottom:50px;}
+    .trust-row{gap:22px;row-gap:14px;}
+    .hero__cta-row{margin-bottom:40px;}
+    .brand img{height:46px;}
+  }
+
+  @media (max-width: 380px){
+    .brand img{height:40px;}
+  }
+
+  @media (max-width: 520px){
+    .btn{width:100%;justify-content:center;}
+    .hero__cta-row{flex-direction:column;width:100%;}
+    .trust-item{font-size:13px;}
+    h1{max-width:100%;}
+  }
+
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  /* ---------- SERVICES SECTION ---------- */
+  .services{
+    background:var(--cream);
+    color:var(--ink);
+    padding:100px clamp(20px, 6vw, 90px) 110px;
+  }
+
+  .services__inner{
+    max-width:1180px;
+    margin:0 auto;
+  }
+
+  .services__head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 56px;
+  }
+
+  .eyebrow{
+    display:inline-block;
+    background:rgba(60,107,65,.14);
+    color:var(--leaf-dark);
+    padding:7px 16px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.02em;
+    margin-bottom:22px;
+  }
+
+  .services__head h2{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:clamp(1.9rem, 3.6vw, 2.6rem);
+    line-height:1.2;
+    color:var(--ink);
+    margin-bottom:16px;
+  }
+
+  .services__head p{
+    font-size:16px;
+    line-height:1.65;
+    color:rgba(14,26,16,.65);
+  }
+
+  .services__grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+    margin-bottom:52px;
+  }
+
+  .service-card{
+    background:#fff;
+    border:1px solid rgba(14,26,16,.09);
+    border-radius:14px;
+    padding:30px 28px 32px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+
+  .service-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 32px rgba(14,26,16,.08);
+    border-color:rgba(60,107,65,.25);
+  }
+
+  .service-card__icon{
+    width:48px;
+    height:48px;
+    border-radius:10px;
+    background:rgba(60,107,65,.14);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:22px;
+  }
+
+  .service-card__icon svg{
+    width:23px;
+    height:23px;
+    color:var(--leaf-dark);
+  }
+
+  .service-card h3{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:1.2rem;
+    color:var(--ink);
+    margin-bottom:12px;
+  }
+
+  .service-card p{
+    font-size:14.5px;
+    line-height:1.65;
+    color:rgba(14,26,16,.62);
+  }
+
+  .services__cta{
+    display:flex;
+    justify-content:center;
+  }
+
+  .btn--dark{
+    background:var(--leaf-dark);
+    color:#fff;
+  }
+  .btn--dark:hover{background:var(--ink);transform:translateY(-2px);}
+
+  @media (max-width: 900px){
+    .services__grid{grid-template-columns:repeat(2, 1fr);}
+  }
+
+  @media (max-width: 600px){
+    .services{padding:70px 20px 80px;}
+    .services__grid{grid-template-columns:1fr;gap:18px;}
+    .services__head{margin-bottom:40px;}
+  }
+
+  /* ---------- SHARED SECTION HEAD (eyebrow + h2 + sub) ---------- */
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 48px;
+  }
+  .section-head h2{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:clamp(1.9rem, 3.6vw, 2.6rem);
+    line-height:1.2;
+    color:var(--ink);
+    margin-bottom:16px;
+  }
+  .section-head p{
+    font-size:16px;
+    line-height:1.65;
+    color:rgba(14,26,16,.65);
+  }
+  .eyebrow--gold{
+    background:rgba(201,146,42,.16);
+    color:var(--gold-dark);
+  }
+
+  /* ---------- GALLERY / BEFORE-AFTER ---------- */
+  .gallery{
+    background:var(--cream);
+    color:var(--ink);
+    padding:100px clamp(20px, 6vw, 90px) 110px;
+  }
+  .gallery__inner{max-width:900px;margin:0 auto;}
+
+  .gallery__tabs{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:36px;
+  }
+  .gallery__tab{
+    background:#fff;
+    border:1px solid rgba(14,26,16,.12);
+    color:rgba(14,26,16,.7);
+    padding:11px 20px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .2s ease;
+    white-space:nowrap;
+  }
+  .gallery__tab:hover{border-color:rgba(60,107,65,.4);}
+  .gallery__tab.active{
+    background:var(--leaf-dark);
+    border-color:var(--leaf-dark);
+    color:#fff;
+  }
+
+  .compare{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/11;
+    border-radius:14px;
+    overflow:hidden;
+    user-select:none;
+    box-shadow:0 20px 50px rgba(14,26,16,.18);
+    touch-action:pan-y;
+  }
+  .compare__before, .compare__after{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+  }
+  .compare__after{
+    clip-path:inset(0 0 0 50%);
+  }
+  .compare__label{
+    position:absolute;
+    top:16px;
+    padding:6px 14px;
+    border-radius:6px;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:#fff;
+    background:rgba(0,0,0,.45);
+    backdrop-filter:blur(3px);
+  }
+  .compare__label--before{left:16px;}
+  .compare__label--after{right:16px;background:rgba(44,79,48,.85);}
+
+  .compare__divider{
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:50%;
+    width:3px;
+    background:#fff;
+    transform:translateX(-50%);
+    box-shadow:0 0 12px rgba(0,0,0,.4);
+    pointer-events:none;
+  }
+  .compare__handle{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform:translate(-50%,-50%);
+    box-shadow:0 4px 14px rgba(0,0,0,.35);
+    cursor:ew-resize;
+    pointer-events:none;
+  }
+  .compare__handle svg{width:19px;height:19px;color:var(--ink);}
+
+  .compare__range{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    opacity:0;
+    cursor:ew-resize;
+    margin:0;
+  }
+
+  .gallery__caption{
+    text-align:center;
+    margin-top:34px;
+  }
+  .gallery__caption h3{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:1.4rem;
+    color:var(--ink);
+    margin-bottom:6px;
+  }
+  .gallery__caption .location{
+    color:var(--leaf-dark);
+    font-weight:600;
+    font-size:13.5px;
+    margin-bottom:10px;
+  }
+  .gallery__caption p.desc{
+    color:rgba(14,26,16,.65);
+    font-size:15px;
+    line-height:1.6;
+    max-width:520px;
+    margin:0 auto 34px;
+  }
+  .gallery__cta{display:flex;justify-content:center;}
+
+  @media (max-width: 600px){
+    .gallery{padding:70px 20px 80px;}
+    .compare{aspect-ratio:4/5;}
+  }
+
+  /* ---------- STATS BAR ---------- */
+  .stats{
+    background:var(--leaf-dark);
+    padding:56px clamp(20px, 6vw, 90px);
+  }
+  .stats__inner{
+    max-width:1100px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:24px;
+    text-align:center;
+  }
+  .stats__num{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:clamp(1.9rem, 4vw, 2.6rem);
+    color:var(--gold);
+    line-height:1;
+    margin-bottom:10px;
+  }
+  .stats__label{
+    font-size:14.5px;
+    font-weight:500;
+    color:rgba(246,243,234,.9);
+  }
+
+  @media (max-width: 700px){
+    .stats__inner{grid-template-columns:repeat(2, 1fr);row-gap:32px;}
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{
+    background:var(--cream);
+    color:var(--ink);
+    padding:90px clamp(20px, 6vw, 90px) 100px;
+  }
+  .testimonials__inner{max-width:720px;margin:0 auto;}
+
+  .t-card{
+    background:#fff;
+    border:1px solid rgba(14,26,16,.09);
+    border-radius:16px;
+    padding:40px clamp(24px, 5vw, 48px);
+    display:flex;
+    gap:24px;
+  }
+  .t-card__avatar{
+    flex-shrink:0;
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    background:rgba(60,107,65,.18);
+    color:var(--leaf-dark);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:1.3rem;
+  }
+  .t-card__stars{
+    display:flex;
+    gap:3px;
+    margin-bottom:14px;
+  }
+  .t-card__stars svg{width:16px;height:16px;color:var(--gold);}
+  .t-card__quote{
+    font-size:16px;
+    line-height:1.7;
+    font-style:italic;
+    color:rgba(14,26,16,.82);
+    margin-bottom:18px;
+  }
+  .t-card__name{font-weight:700;font-size:14.5px;color:var(--ink);}
+  .t-card__role{font-size:13.5px;color:rgba(14,26,16,.55);}
+
+  .testimonials__dots{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-top:32px;
+  }
+  .t-dot{
+    width:9px;height:9px;border-radius:50%;
+    background:rgba(14,26,16,.18);
+    border:none;
+    cursor:pointer;
+    padding:0;
+    transition:background .2s ease, width .2s ease;
+  }
+  .t-dot.active{background:var(--leaf-dark);width:26px;border-radius:5px;}
+
+  @media (max-width: 560px){
+    .t-card{flex-direction:column;padding:32px 24px;}
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    background:var(--cream);
+    color:var(--ink);
+    padding:100px clamp(20px, 6vw, 90px) 110px;
+  }
+  .about__inner{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:clamp(30px, 6vw, 70px);
+    align-items:center;
+  }
+  .about__media{
+    position:relative;
+  }
+  .about__photo{
+    width:100%;
+    aspect-ratio:4/3.1;
+    border-radius:14px;
+    background:
+      linear-gradient(150deg, rgba(60,107,65,.55), rgba(20,40,22,.75)),
+      linear-gradient(115deg, #6fae5e 0%, #3c6b41 40%, #24422a 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .about__photo svg{width:35%;height:35%;color:rgba(255,255,255,.85);}
+  .about__badge{
+    position:absolute;
+    bottom:-22px;
+    right:-16px;
+    background:var(--gold-dark);
+    color:#fff;
+    padding:18px 24px;
+    border-radius:12px;
+    box-shadow:0 14px 30px rgba(14,26,16,.25);
+    text-align:left;
+  }
+  .about__badge .num{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:1.7rem;
+    line-height:1;
+    margin-bottom:4px;
+  }
+  .about__badge .label{font-size:13px;font-weight:500;}
+
+  .about__body .eyebrow{margin-bottom:18px;}
+  .about__body h2{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:clamp(1.8rem, 3.4vw, 2.4rem);
+    line-height:1.22;
+    color:var(--ink);
+    margin-bottom:20px;
+  }
+  .about__body p{
+    font-size:15px;
+    line-height:1.75;
+    color:rgba(14,26,16,.68);
+    margin-bottom:16px;
+  }
+  .about__checklist{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px 24px;
+    margin-top:26px;
+  }
+  .about__checklist li{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink);
+    list-style:none;
+  }
+  .about__checklist svg{width:19px;height:19px;color:var(--leaf-dark);flex-shrink:0;}
+
+  @media (max-width: 900px){
+    .about__inner{grid-template-columns:1fr;}
+    .about__media{margin-bottom:50px;}
+  }
+  @media (max-width: 500px){
+    .about__checklist{grid-template-columns:1fr;}
+    .about__badge{right:0;bottom:-20px;padding:14px 18px;}
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq{
+    background:var(--cream);
+    color:var(--ink);
+    padding:100px clamp(20px, 6vw, 90px) 110px;
+  }
+  .faq__inner{max-width:760px;margin:0 auto;}
+
+  .faq-item{
+    background:#fff;
+    border:1px solid rgba(14,26,16,.1);
+    border-radius:12px;
+    margin-bottom:14px;
+    overflow:hidden;
+  }
+  .faq-item__q{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:20px 24px;
+    background:none;
+    border:none;
+    text-align:left;
+    font-size:15.5px;
+    font-weight:700;
+    color:var(--ink);
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .faq-item__q svg{
+    width:18px;height:18px;
+    flex-shrink:0;
+    color:var(--leaf-dark);
+    transition:transform .25s ease;
+  }
+  .faq-item.open .faq-item__q svg{transform:rotate(180deg);}
+
+  .faq-item__a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .3s ease;
+  }
+  .faq-item__a p{
+    padding:0 24px 22px;
+    font-size:14.5px;
+    line-height:1.7;
+    color:rgba(14,26,16,.65);
+  }
+
+  .faq__cta{
+    display:flex;
+    justify-content:center;
+    margin-top:38px;
+  }
+
+  @media (max-width: 600px){
+    .faq{padding:70px 20px 80px;}
+    .faq-item__q{padding:17px 18px;font-size:14.5px;}
+    .faq-item__a p{padding:0 18px 18px;}
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--leaf-dark);
+    color:var(--cream);
+    padding:100px clamp(20px, 6vw, 90px);
+  }
+  .contact__inner{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:0.95fr 1.05fr;
+    gap:clamp(30px, 6vw, 70px);
+    align-items:start;
+  }
+
+  .contact__info .eyebrow{
+    background:rgba(201,146,42,.22);
+    color:#e8c07a;
+    margin-bottom:20px;
+  }
+  .contact__info h2{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:clamp(1.9rem, 3.6vw, 2.5rem);
+    color:#fff;
+    line-height:1.2;
+    margin-bottom:18px;
+  }
+  .contact__info > p{
+    font-size:15px;
+    line-height:1.7;
+    color:rgba(246,243,234,.82);
+    margin-bottom:32px;
+    max-width:420px;
+  }
+
+  .contact__row{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    margin-bottom:20px;
+  }
+  .contact__row-icon{
+    width:38px;height:38px;
+    border-radius:9px;
+    background:rgba(255,255,255,.1);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .contact__row-icon svg{width:18px;height:18px;color:var(--gold);}
+  .contact__row .label{
+    font-size:12.5px;
+    color:rgba(246,243,234,.6);
+    margin-bottom:3px;
+  }
+  .contact__row .value{
+    font-size:15px;
+    font-weight:700;
+    color:#fff;
+  }
+
+  .contact__response{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:rgba(255,255,255,.08);
+    border-radius:10px;
+    padding:16px 18px;
+    margin-top:14px;
+    font-size:14px;
+    color:rgba(246,243,234,.9);
+  }
+  .contact__response svg{width:19px;height:19px;color:var(--gold);flex-shrink:0;}
+  .contact__response strong{color:#fff;}
+
+  .contact__form{
+    background:var(--cream);
+    color:var(--ink);
+    border-radius:16px;
+    padding:clamp(24px, 4vw, 40px);
+  }
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-bottom:18px;
+  }
+  .form-field{margin-bottom:18px;}
+  .form-field label{
+    display:block;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--ink);
+    margin-bottom:7px;
+  }
+  .form-field label .req{color:#b23b3b;}
+  .form-field input,
+  .form-field select,
+  .form-field textarea{
+    width:100%;
+    padding:12px 14px;
+    border-radius:8px;
+    border:1px solid rgba(14,26,16,.15);
+    background:#fff;
+    font-family:inherit;
+    font-size:14.5px;
+    color:var(--ink);
+  }
+  .form-field input::placeholder,
+  .form-field textarea::placeholder{color:rgba(14,26,16,.35);}
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus{
+    outline:2px solid var(--leaf);
+    outline-offset:1px;
+  }
+  .form-field textarea{resize:vertical;min-height:100px;}
+  .form-hint{
+    font-size:12px;
+    color:rgba(14,26,16,.45);
+    margin-top:6px;
+  }
+
+  .form-submit{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    background:var(--leaf-dark);
+    color:#fff;
+    border:none;
+    padding:16px 20px;
+    border-radius:9px;
+    font-weight:700;
+    font-size:15.5px;
+    cursor:pointer;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .form-submit:hover{background:var(--ink);transform:translateY(-1px);}
+  .form-submit svg{width:18px;height:18px;}
+
+  .form-privacy{
+    text-align:center;
+    font-size:12.5px;
+    color:rgba(14,26,16,.5);
+    margin-top:14px;
+  }
+
+  .form-success{
+    display:none;
+    align-items:center;
+    gap:10px;
+    background:rgba(60,107,65,.14);
+    color:var(--leaf-dark);
+    border-radius:9px;
+    padding:14px 16px;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:18px;
+  }
+  .form-success.show{display:flex;}
+  .form-success svg{width:19px;height:19px;flex-shrink:0;}
+
+  @media (max-width: 900px){
+    .contact__inner{grid-template-columns:1fr;}
+  }
+  @media (max-width: 520px){
+    .form-row{grid-template-columns:1fr;gap:0;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  .site-footer{
+    background:#0a1109;
+    border-top:3px solid var(--leaf-dark);
+    padding:64px clamp(20px, 6vw, 90px) 30px;
+  }
+  .footer__inner{
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .footer__grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr 1fr;
+    gap:40px;
+    margin-bottom:48px;
+  }
+  .footer__brand img{height:44px;margin-bottom:16px;}
+  .footer__brand p{
+    font-size:13.5px;
+    line-height:1.7;
+    color:rgba(246,243,234,.55);
+    max-width:260px;
+  }
+  .footer__col h4{
+    font-family:'Playfair Display', serif;
+    font-size:16px;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:18px;
+  }
+  .footer__col ul{list-style:none;}
+  .footer__col li{margin-bottom:12px;}
+  .footer__col a{
+    color:rgba(246,243,234,.6);
+    text-decoration:none;
+    font-size:14px;
+    transition:color .2s ease;
+  }
+  .footer__col a:hover{color:var(--gold);}
+
+  .footer__contact li{
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+    font-size:14px;
+    color:rgba(246,243,234,.6);
+    margin-bottom:14px;
+    list-style:none;
+  }
+  .footer__contact svg{width:16px;height:16px;color:var(--gold);flex-shrink:0;margin-top:2px;}
+
+  .footer__bottom{
+    border-top:1px solid rgba(246,243,234,.12);
+    padding-top:26px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .footer__copyright{
+    font-size:13px;
+    color:rgba(246,243,234,.45);
+  }
+  .footer__social{
+    display:flex;
+    gap:10px;
+  }
+  .footer__social a{
+    width:36px;height:36px;
+    border-radius:50%;
+    background:rgba(246,243,234,.08);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold);
+    transition:background .2s ease;
+  }
+  .footer__social a:hover{background:rgba(246,243,234,.16);}
+  .footer__social svg{width:16px;height:16px;}
+
+  @media (max-width: 900px){
+    .footer__grid{grid-template-columns:1fr 1fr;row-gap:36px;}
+  }
+  @media (max-width: 520px){
+    .footer__grid{grid-template-columns:1fr;}
+    .footer__bottom{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__glow"></div>
+
+  <svg class="hero__palms" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="#0b1a0c" opacity="0.85">
+      <path d="M690 800 L700 260 L706 800 Z"/>
+      <path d="M700 300 C640 260 580 250 520 275 C580 290 630 310 700 340 Z"/>
+      <path d="M700 300 C650 230 610 190 560 175 C600 220 630 260 700 320 Z"/>
+      <path d="M700 300 C760 240 810 220 865 235 C810 255 760 280 700 320 Z"/>
+      <path d="M700 300 C740 220 770 170 815 145 C790 200 760 250 700 320 Z"/>
+      <path d="M700 300 C670 210 660 160 675 110 C700 165 705 225 700 320 Z"/>
+
+      <path d="M1010 800 L1018 340 L1024 800 Z"/>
+      <path d="M1018 370 C965 335 915 328 865 350 C915 362 955 380 1018 405 Z"/>
+      <path d="M1018 370 C975 310 940 275 895 262 C930 300 955 335 1018 385 Z"/>
+      <path d="M1018 370 C1065 320 1105 305 1150 318 C1105 335 1065 355 1018 385 Z"/>
+      <path d="M1018 370 C1050 300 1075 260 1110 240 C1090 285 1065 325 1018 385 Z"/>
+      <path d="M1018 370 C995 295 988 250 1000 205 C1020 255 1024 305 1018 385 Z"/>
+
+      <path d="M60 800 L66 420 L72 800 Z"/>
+      <path d="M66 440 C25 415 -10 410 -45 425 C-5 435 30 450 66 470 Z"/>
+      <path d="M66 440 C35 390 8 365 -25 358 C0 388 20 412 66 455 Z"/>
+      <path d="M66 440 C100 395 130 382 165 392 C132 405 100 420 66 455 Z"/>
+    </g>
+  </svg>
+
+  <div class="hero__vignette"></div>
+
+  <nav class="nav">
+    <a href="#" class="brand">
+      <img src="logo-nav.png" alt="Dawson Landscaping &amp; Maintenance">
+    </a>
+
+    <ul class="nav__links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+
+    <button class="nav__cta desktop-only" type="button">Get a Free Quote</button>
+
+    <button class="nav__toggle" type="button" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg id="navIconOpen" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="nav__mobile-panel" id="navPanel">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <button class="nav__cta" type="button">Get a Free Quote</button>
+    </div>
+  </nav>
+
+  <div class="hero__content">
+    <span class="badge">
+      <span class="badge__dot"></span>
+      Now Serving All Perth Suburbs
+    </span>
+
+    <h1>Transform Your Outdoor Space</h1>
+
+    <p class="hero__sub">
+      Perth's trusted landscaping professionals. From garden design to ongoing maintenance,
+      we create stunning outdoor spaces that add value and beauty to your property.
+    </p>
+
+    <div class="hero__cta-row">
+      <a href="#quote" class="btn btn--primary">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M7 9H17M7 13H13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        Get Your Free Quote
+      </a>
+      <a href="#gallery" class="btn btn--ghost">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M8 5L9.5 3H14.5L16 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        View Our Work
+      </a>
+    </div>
+
+    <div class="trust-row">
+      <span class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="8" r="5.2" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M8.5 12.5L7 21L12 18.5L17 21L15.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        15+ Years Experience
+      </span>
+      <span class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="17" cy="9" r="2.4" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M3 19C3 15.5 5.7 13 9 13C12.3 13 15 15.5 15 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M15.5 13.3C18.2 13.6 20.5 15.9 20.5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        600+ Happy Clients
+      </span>
+      <span class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3L19 6V11C19 15.5 16 19 12 21C8 19 5 15.5 5 11V6L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M9 12L11 14L15.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Fully Licensed &amp; Insured
+      </span>
+    </div>
+  </div>
+
+  <svg class="hero__path" viewBox="0 0 600 500" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="#5a5f52" opacity="0.4">
+      <ellipse cx="560" cy="60" rx="46" ry="14" transform="rotate(-18 560 60)"/>
+      <ellipse cx="500" cy="120" rx="52" ry="16" transform="rotate(-18 500 120)"/>
+      <ellipse cx="435" cy="185" rx="58" ry="18" transform="rotate(-18 435 185)"/>
+      <ellipse cx="365" cy="255" rx="64" ry="20" transform="rotate(-18 365 255)"/>
+      <ellipse cx="290" cy="330" rx="72" ry="22" transform="rotate(-18 290 330)"/>
+      <ellipse cx="205" cy="410" rx="80" ry="25" transform="rotate(-18 205 410)"/>
+      <ellipse cx="110" cy="480" rx="88" ry="28" transform="rotate(-18 110 480)"/>
+    </g>
+  </svg>
+</section>
+
+<section class="services" id="services">
+  <div class="services__inner">
+    <div class="services__head">
+      <span class="eyebrow">What We Do</span>
+      <h2>Complete Landscaping Solutions</h2>
+      <p>From initial design to ongoing care, we handle every aspect of your outdoor space with expertise and attention to detail.</p>
+    </div>
+
+    <div class="services__grid">
+      <div class="service-card">
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M12 13C12 13 6 12.5 6 6.5C10 6.5 12 9.5 12 13Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M12 13C12 13 18 12.5 18 6.5C14 6.5 12 9.5 12 13Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M8 21H16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Garden Design &amp; Construction</h3>
+        <p>Complete garden transformations from concept to completion. We design and build stunning outdoor spaces tailored to your lifestyle and budget.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M12 10C12 10 6.5 9.5 6.5 4C11 4 12 7 12 10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M12 13C12 13 17 12.5 17 8C13 8 12 10.5 12 13Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Lawn &amp; Garden Maintenance</h3>
+        <p>Regular mowing, edging, weeding, and seasonal care to keep your garden looking pristine all year round.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="1.5" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M3.5 12H20.5M12 3.5V20.5" stroke="currentColor" stroke-width="1.7"/>
+          </svg>
+        </div>
+        <h3>Paving &amp; Hardscaping</h3>
+        <p>Custom patios, pathways, retaining walls, and outdoor living areas built with quality materials that last.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3C12 3 6 9 6 14C6 17.3 8.7 20 12 20C15.3 20 18 17.3 18 14C18 9 12 3 12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M9.5 14C9.5 15.4 10.6 16.5 12 16.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Irrigation Systems</h3>
+        <p>Water-efficient sprinkler and drip irrigation installations designed for Perth's climate to save water and keep gardens thriving.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21V15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M12 15C7 15 4 12.5 4 8.5C6 8.2 8 8.8 9.3 10.3C9.3 7.5 10.3 5 12 3C13.7 5 14.7 7.5 14.7 10.3C16 8.8 18 8.2 20 8.5C20 12.5 17 15 12 15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Tree Services</h3>
+        <p>Professional pruning, trimming, removal, and stump grinding by qualified arborists for healthy, safe trees.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="9" width="9" height="12" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <rect x="13" y="4" width="7" height="17" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M7 12.5H10M7 15.5H10M7 18.5H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M15.5 7.5H17.5M15.5 10.5H17.5M15.5 13.5H17.5M15.5 16.5H17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Commercial Landscaping</h3>
+        <p>Ongoing maintenance and enhancement programs for commercial properties, strata, and body corporate across Perth.</p>
+      </div>
+    </div>
+
+    <div class="services__cta">
+      <a href="#quote" class="btn btn--dark">
+        Discuss Your Project
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY / BEFORE & AFTER ================= -->
+<section class="gallery" id="gallery">
+  <div class="gallery__inner">
+    <div class="section-head">
+      <span class="eyebrow eyebrow--gold">Our Work</span>
+      <h2>Before &amp; After Transformations</h2>
+      <p>See the dramatic results we achieve for Perth homeowners. Drag the slider to compare.</p>
+    </div>
+
+    <div class="gallery__tabs" id="galleryTabs">
+      <button class="gallery__tab active" data-project="0" type="button">Backyard Garden Transformation</button>
+      <button class="gallery__tab" data-project="1" type="button">Front Yard Curb Appeal</button>
+      <button class="gallery__tab" data-project="2" type="button">Outdoor Entertainment Area</button>
+    </div>
+
+    <div class="compare" id="compare">
+      <div class="compare__before" id="compareBefore">
+        <img src="b1.jpg" style="width: 100%;">
+      </div>
+      <div class="compare__after" id="compareAfter">
+        <img src="a1.jpg" style="width: 100%;">
+      </div>
+      <span class="compare__label compare__label--before">Before</span>
+      <span class="compare__label compare__label--after">After</span>
+      <div class="compare__divider" id="compareDivider"></div>
+      <div class="compare__handle" id="compareHandle">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 8L4 12L8 16M16 8L20 12L16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <input type="range" class="compare__range" id="compareRange" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+    </div>
+
+    <div class="gallery__caption">
+      <h3 id="captionTitle">Backyard Garden Transformation</h3>
+      <div class="location" id="captionLocation">Subiaco, Perth</div>
+      <p class="desc" id="captionDesc">Complete redesign of a tired backyard into a lush entertaining oasis with native plants and timber decking.</p>
+      <div class="gallery__cta">
+        <a href="#quote" class="btn btn--dark">
+          Start Your Transformation
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS BAR ================= -->
+<section class="stats">
+  <div class="stats__inner">
+    <div>
+      <div class="stats__num">15+</div>
+      <div class="stats__label">Years Experience</div>
+    </div>
+    <div>
+      <div class="stats__num">850+</div>
+      <div class="stats__label">Projects Completed</div>
+    </div>
+    <div>
+      <div class="stats__num">600+</div>
+      <div class="stats__label">Happy Clients</div>
+    </div>
+    <div>
+      <div class="stats__num">40+</div>
+      <div class="stats__label">Perth Suburbs</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testimonials">
+  <div class="testimonials__inner">
+    <div class="section-head">
+      <span class="eyebrow">Client Stories</span>
+      <h2>What Perth Homeowners Say</h2>
+      <p>Real feedback from real clients across Perth. Your satisfaction is our measure of success.</p>
+    </div>
+
+    <div class="t-card" id="testimonialCard">
+      <div class="t-card__avatar" id="tAvatar">S</div>
+      <div>
+        <div class="t-card__stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.7 14L18.2 21L12 17.4L5.8 21L7.3 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.7 14L18.2 21L12 17.4L5.8 21L7.3 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.7 14L18.2 21L12 17.4L5.8 21L7.3 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.7 14L18.2 21L12 17.4L5.8 21L7.3 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.7 14L18.2 21L12 17.4L5.8 21L7.3 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+        </div>
+        <p class="t-card__quote" id="tQuote">"Dawson Landscaping completely transformed our backyard beyond what we imagined. The team was professional, punctual, and kept us informed every step of the way. Our new garden is the envy of the street!"</p>
+        <div class="t-card__name" id="tName">Sarah Mitchell</div>
+        <div class="t-card__role" id="tRole">Subiaco — Backyard Garden Transformation</div>
+      </div>
+    </div>
+
+    <div class="testimonials__dots" id="testimonialDots">
+      <button class="t-dot active" data-index="0" aria-label="Testimonial 1"></button>
+      <button class="t-dot" data-index="1" aria-label="Testimonial 2"></button>
+      <button class="t-dot" data-index="2" aria-label="Testimonial 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="about__inner">
+    <div class="about__media">
+      <div class="about__photo">
+        <img src="c1.jpg" style="height: 550px; width: 600px;">
+        <!-- <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="8" cy="7" r="2.6" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="15.5" cy="8" r="2" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M3 19C3 15 5.2 12.5 8 12.5C10.8 12.5 13 15 13 19" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M13.3 13C15.6 13.3 18 15.3 18 19" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg> -->
+      </div>
+      <div class="about__badge">
+        <div class="num">15+</div>
+        <div class="label">Years in Business</div>
+      </div>
+    </div>
+
+    <div class="about__body">
+      <span class="eyebrow">About Us</span>
+      <h2>Perth's Trusted Landscaping Professionals</h2>
+      <p>Dawson Landscaping &amp; Maintenance has been transforming Perth's outdoor spaces for over 15 years. What started as a small family operation has grown into one of Perth's most respected landscaping companies, built on a foundation of quality workmanship, honest pricing, and genuine care for every project.</p>
+      <p>We understand Perth's unique climate and soil conditions, which means we design gardens that thrive in Western Australia's environment. From water-wise native gardens to lush entertainment spaces, we create outdoor areas that are both beautiful and sustainable.</p>
+      <p>Our team of qualified landscapers, horticulturists, and arborists brings expertise to every job — whether it's a small courtyard refresh or a complete estate transformation. We treat your property like our own.</p>
+
+      <ul class="about__checklist">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Free On-Site Quotes
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Fixed-Price Contracts
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Qualified Team
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Satisfaction Guaranteed
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="faq__inner">
+    <div class="section-head">
+      <span class="eyebrow eyebrow--gold">FAQ</span>
+      <h2>Common Questions</h2>
+      <p>Everything you need to know before starting your landscaping project. Can't find your answer? Reach out to us directly.</p>
+    </div>
+
+    <div id="faqList">
+      <div class="faq-item open">
+        <button class="faq-item__q" type="button">
+          How much does landscaping cost in Perth?
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-item__a">
+          <p>Landscaping costs vary depending on the scope of work, materials, and garden size. Small garden makeovers typically start around $3,000-$5,000, while complete transformations can range from $15,000 to $50,000+. We provide free, detailed quotes with no obligation so you know exactly what to expect.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__q" type="button">
+          How long does a typical landscaping project take?
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-item__a">
+          <p>Most residential projects take between 1 to 4 weeks depending on complexity, while larger transformations with extensive hardscaping can take 6-8 weeks. We'll give you a clear timeline before work begins so you always know what to expect.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__q" type="button">
+          Do you offer maintenance services after the project is complete?
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-item__a">
+          <p>Yes, we offer ongoing lawn and garden maintenance packages to keep your new outdoor space looking its best year-round, including mowing, pruning, fertilising, and seasonal care.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__q" type="button">
+          Are you licensed and insured?
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-item__a">
+          <p>Absolutely. Dawson Landscaping &amp; Maintenance is fully licensed and insured for both residential and commercial work, giving you complete peace of mind on every project.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__q" type="button">
+          What areas of Perth do you service?
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-item__a">
+          <p>We proudly service all Perth metropolitan suburbs — over 40 in total — from the northern to southern corridors and everywhere in between.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq__cta">
+      <a href="#quote" class="btn btn--dark">
+        Still Have Questions? Ask Us
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="quote">
+  <div class="contact__inner">
+    <div class="contact__info">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Request Your Free Quote</h2>
+      <p>Tell us about your project and we'll get back to you within 24 hours with a detailed, no-obligation quote. Every great garden starts with a conversation.</p>
+
+      <div class="contact__row">
+        <div class="contact__row-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4H9L11 9L8.5 10.5C9.5 12.8 11.2 14.5 13.5 15.5L15 13L20 15V19C20 20.1 19.1 21 18 21C10.3 20.5 4 14.7 4 7C4 5.9 4.9 5 5 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="label">Call Us Directly</div>
+          <div class="value">(08) 9123 4567</div>
+        </div>
+      </div>
+
+      <div class="contact__row">
+        <div class="contact__row-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 6.5L12 12.5L19.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="label">Email Us</div>
+          <div class="value">info@dawsonlandscaping.com.au</div>
+        </div>
+      </div>
+
+      <div class="contact__row">
+        <div class="contact__row-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C12 21 19 14.5 19 9.5C19 5.9 15.9 3 12 3C8.1 3 5 5.9 5 9.5C5 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div>
+          <div class="label">Service Area</div>
+          <div class="value">All Perth Metropolitan Suburbs</div>
+        </div>
+      </div>
+
+      <div class="contact__response">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Typical response time: <strong>Under 24 hours</strong>
+      </div>
+    </div>
+
+    <form class="contact__form" id="quoteForm">
+      <div class="form-success" id="formSuccess">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Thanks! We'll be in touch within 24 hours.
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="fullName">Full Name <span class="req">*</span></label>
+          <input type="text" id="fullName" name="fullName" placeholder="John Smith" required>
+        </div>
+        <div class="form-field">
+          <label for="phone">Phone Number <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="(08) 9123 4567" required>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email Address <span class="req">*</span></label>
+        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+      </div>
+
+      <div class="form-field">
+        <label for="service">Service Required</label>
+        <select id="service" name="service">
+          <option value="">Select a service...</option>
+          <option>Garden Design &amp; Construction</option>
+          <option>Lawn &amp; Garden Maintenance</option>
+          <option>Paving &amp; Hardscaping</option>
+          <option>Irrigation Systems</option>
+          <option>Tree Services</option>
+          <option>Commercial Landscaping</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="suburb">Suburb</label>
+        <input type="text" id="suburb" name="suburb" placeholder="e.g. Subiaco">
+      </div>
+
+      <div class="form-field">
+        <label for="details">Project Details</label>
+        <textarea id="details" name="details" maxlength="500" placeholder="Tell us about your project, budget, and any specific ideas you have in mind..."></textarea>
+        <div class="form-hint"><span id="charCount">0</span>/500 characters</div>
+      </div>
+
+      <button type="submit" class="form-submit">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 3L11 13M21 3L14 21L11 13M21 3L3 10L11 13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Request Free Quote
+      </button>
+      <div class="form-privacy">We respect your privacy. Your information will never be shared with third parties.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="logo-white.png" alt="Dawson Landscaping &amp; Maintenance">
+        <p>Perth's trusted landscaping professionals. Transforming outdoor spaces with quality, care, and expertise since 2009.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Garden Design</a></li>
+          <li><a href="#services">Lawn Maintenance</a></li>
+          <li><a href="#services">Paving &amp; Hardscaping</a></li>
+          <li><a href="#services">Irrigation Systems</a></li>
+          <li><a href="#services">Tree Services</a></li>
+          <li><a href="#services">Commercial Landscaping</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Our Work</a></li>
+          <li><a href="#">Testimonials</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#quote">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul class="footer__contact">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C12 21 19 14.5 19 9.5C19 5.9 15.9 3 12 3C8.1 3 5 5.9 5 9.5C5 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg>
+            Perth, Western Australia
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4H9L11 9L8.5 10.5C9.5 12.8 11.2 14.5 13.5 15.5L15 13L20 15V19C20 20.1 19.1 21 18 21C10.3 20.5 4 14.7 4 7C4 5.9 4.9 5 5 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            (08) 9123 4567
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 6.5L12 12.5L19.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            info@dawsonlandscaping.com.au
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__copyright">© 2026 Dawson Landscaping &amp; Maintenance. All rights reserved.</div>
+      <div class="footer__social">
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21V13.5H16L16.5 10.5H13.5V8.5C13.5 7.6 13.8 7 15.1 7H16.6V4.3C16.3 4.3 15.3 4.2 14.2 4.2C11.9 4.2 10.3 5.6 10.3 8.2V10.5H7.8V13.5H10.3V21H13.5Z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="Google">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 12.2C21.6 11.5 21.5 10.8 21.4 10.2H12V13.9H17.4C17.2 15.1 16.5 16.1 15.4 16.8V19.1H18.5C20.3 17.4 21.6 15 21.6 12.2Z" opacity=".8"/><path d="M12 22C14.6 22 16.8 21.1 18.5 19.1L15.4 16.8C14.5 17.4 13.4 17.8 12 17.8C9.5 17.8 7.4 16.1 6.6 13.9H3.4V16.2C5.1 19.6 8.3 22 12 22Z" opacity=".8"/><path d="M6.6 13.9C6.4 13.3 6.3 12.7 6.3 12C6.3 11.3 6.4 10.7 6.6 10.1V7.8H3.4C2.7 9.1 2.4 10.5 2.4 12C2.4 13.5 2.7 14.9 3.4 16.2L6.6 13.9Z" opacity=".8"/><path d="M12 6.2C13.5 6.2 14.8 6.7 15.9 7.7L18.6 5C16.8 3.4 14.6 2.4 12 2.4C8.3 2.4 5.1 4.8 3.4 8.2L6.6 10.5C7.4 8.3 9.5 6.2 12 6.2Z" opacity=".8"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navPanel = document.getElementById('navPanel');
+
+  navToggle.addEventListener('click', () => {
+    const isOpen = navPanel.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+    navToggle.innerHTML = isOpen
+      ? '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  });
+
+  // close mobile panel when a link is clicked
+  navPanel.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navPanel.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ---------- BEFORE / AFTER GALLERY ---------- */
+  const projects = [
+    {
+      title: 'Backyard Garden Transformation',
+      location: 'Subiaco, Perth',
+      desc: 'Complete redesign of a tired backyard into a lush entertaining oasis with native plants and timber decking.',
+      before: 'linear-gradient(160deg, #8a7a4e 0%, #6b6440 45%, #4a4530 100%)',
+      after: 'linear-gradient(150deg, #cfe6a8 0%, #6fae5e 45%, #2c4f30 100%)'
+    },
+    {
+      title: 'Front Yard Curb Appeal',
+      location: 'Nedlands, Perth',
+      desc: 'Refreshed entryway with a paved driveway, layered planting beds, and low-water native landscaping.',
+      before: 'linear-gradient(160deg, #8a8368 0%, #6f684f 45%, #4c4736 100%)',
+      after: 'linear-gradient(150deg, #b9d98f 0%, #5a9a55 45%, #274723 100%)'
+    },
+    {
+      title: 'Outdoor Entertainment Area',
+      location: 'Claremont, Perth',
+      desc: 'A bare courtyard turned into an alfresco entertaining space with a paved patio, pergola, and feature lighting.',
+      before: 'linear-gradient(160deg, #948564 0%, #746a4c 45%, #4f4835 100%)',
+      after: 'linear-gradient(150deg, #d7c48a 0%, #8fae5e 45%, #2f4f2c 100%)'
+    }
+  ];
+
+  const compare = document.getElementById('compare');
+  const compareBefore = document.getElementById('compareBefore');
+  const compareAfter = document.getElementById('compareAfter');
+  const compareDivider = document.getElementById('compareDivider');
+  const compareHandle = document.getElementById('compareHandle');
+  const compareRange = document.getElementById('compareRange');
+  const galleryTabs = document.getElementById('galleryTabs');
+  const captionTitle = document.getElementById('captionTitle');
+  const captionLocation = document.getElementById('captionLocation');
+  const captionDesc = document.getElementById('captionDesc');
+
+  function setCompareValue(pct){
+    pct = Math.max(0, Math.min(100, pct));
+    compareAfter.style.clipPath = `inset(0 0 0 ${pct}%)`;
+    compareDivider.style.left = pct + '%';
+    compareHandle.style.left = pct + '%';
+    compareRange.value = pct;
+  }
+
+  function loadProject(index){
+    const p = projects[index];
+    compareBefore.style.background = p.before;
+    compareAfter.style.background = p.after;
+    captionTitle.textContent = p.title;
+    captionLocation.textContent = p.location;
+    captionDesc.textContent = p.desc;
+    setCompareValue(50);
+
+    galleryTabs.querySelectorAll('.gallery__tab').forEach(tab => {
+      tab.classList.toggle('active', tab.dataset.project === String(index));
+    });
+  }
+
+  galleryTabs.querySelectorAll('.gallery__tab').forEach(tab => {
+    tab.addEventListener('click', () => loadProject(Number(tab.dataset.project)));
+  });
+
+  compareRange.addEventListener('input', () => setCompareValue(Number(compareRange.value)));
+
+  let dragging = false;
+  function pointerToPct(clientX){
+    const rect = compare.getBoundingClientRect();
+    return ((clientX - rect.left) / rect.width) * 100;
+  }
+  compare.addEventListener('mousedown', (e) => { dragging = true; setCompareValue(pointerToPct(e.clientX)); });
+  window.addEventListener('mousemove', (e) => { if (dragging) setCompareValue(pointerToPct(e.clientX)); });
+  window.addEventListener('mouseup', () => dragging = false);
+  compare.addEventListener('touchstart', (e) => { dragging = true; setCompareValue(pointerToPct(e.touches[0].clientX)); }, {passive:true});
+  compare.addEventListener('touchmove', (e) => { if (dragging) setCompareValue(pointerToPct(e.touches[0].clientX)); }, {passive:true});
+  compare.addEventListener('touchend', () => dragging = false);
+
+  loadProject(0);
+
+  /* ---------- TESTIMONIALS CAROUSEL ---------- */
+  const testimonials = [
+    {
+      initial: 'S',
+      quote: '"Dawson Landscaping completely transformed our backyard beyond what we imagined. The team was professional, punctual, and kept us informed every step of the way. Our new garden is the envy of the street!"',
+      name: 'Sarah Mitchell',
+      role: 'Subiaco — Backyard Garden Transformation'
+    },
+    {
+      initial: 'M',
+      quote: '"From the first quote to the final walkthrough, everything was seamless. Our front yard now stops people mid-walk. Worth every cent."',
+      name: 'Michael Chen',
+      role: 'Nedlands — Front Yard Curb Appeal'
+    },
+    {
+      initial: 'J',
+      quote: '"We use them for ongoing maintenance across three properties. Reliable, tidy, and they always show up when they say they will."',
+      name: 'Jasmine Ortiz',
+      role: 'Claremont — Commercial Maintenance'
+    }
+  ];
+
+  const tAvatar = document.getElementById('tAvatar');
+  const tQuote = document.getElementById('tQuote');
+  const tName = document.getElementById('tName');
+  const tRole = document.getElementById('tRole');
+  const testimonialDots = document.getElementById('testimonialDots');
+
+  function loadTestimonial(index){
+    const t = testimonials[index];
+    tAvatar.textContent = t.initial;
+    tQuote.textContent = t.quote;
+    tName.textContent = t.name;
+    tRole.textContent = t.role;
+    testimonialDots.querySelectorAll('.t-dot').forEach(dot => {
+      dot.classList.toggle('active', dot.dataset.index === String(index));
+    });
+  }
+
+  testimonialDots.querySelectorAll('.t-dot').forEach(dot => {
+    dot.addEventListener('click', () => loadTestimonial(Number(dot.dataset.index)));
+  });
+
+  let testimonialIndex = 0;
+  setInterval(() => {
+    testimonialIndex = (testimonialIndex + 1) % testimonials.length;
+    loadTestimonial(testimonialIndex);
+  }, 6000);
+
+  /* ---------- FAQ ACCORDION ---------- */
+  const faqItems = document.querySelectorAll('.faq-item');
+  function setFaqHeight(item, open){
+    const answer = item.querySelector('.faq-item__a');
+    answer.style.maxHeight = open ? answer.scrollHeight + 'px' : '0px';
+    item.classList.toggle('open', open);
+  }
+  faqItems.forEach(item => {
+    setFaqHeight(item, item.classList.contains('open'));
+    item.querySelector('.faq-item__q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      faqItems.forEach(i => setFaqHeight(i, false));
+      if (!isOpen) setFaqHeight(item, true);
+    });
+  });
+  window.addEventListener('resize', () => {
+    faqItems.forEach(item => {
+      if (item.classList.contains('open')) setFaqHeight(item, true);
+    });
+  });
+
+  /* ---------- CONTACT FORM ---------- */
+  const detailsField = document.getElementById('details');
+  const charCount = document.getElementById('charCount');
+  if (detailsField) {
+    detailsField.addEventListener('input', () => {
+      charCount.textContent = detailsField.value.length;
+    });
+  }
+
+  const quoteForm = document.getElementById('quoteForm');
+  const formSuccess = document.getElementById('formSuccess');
+  if (quoteForm) {
+    quoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formSuccess.classList.add('show');
+      quoteForm.reset();
+      charCount.textContent = '0';
+      formSuccess.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  }
+</script>
+
+</body>
+</html>
